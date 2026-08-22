@@ -1,0 +1,1385 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>সমাপিকা, অসমাপিকা ও যৌগিক ক্রিয়ার প্রয়োগ+বাংলা অনুজ্ঞা — Quiz System</title>
+    <style>
+        :root {
+            --primary: #0d9488;
+            --primary-hover: #0f766e;
+            --primary-light: #ccfbf1;
+            --bg-color: #f1f5f9;
+            --card-bg: #ffffff;
+            --text-main: #0f172a;
+            --text-muted: #475569;
+            --border: #cbd5e1;
+            --success: #10b981;
+            --success-bg: #ecfdf5;
+            --success-border: #a7f3d0;
+            --danger: #ef4444;
+            --danger-bg: #fef2f2;
+            --danger-border: #fecaca;
+            --warning-bg: #fffbebe6;
+            --warning-border: #fde68a;
+            --info-bg: #f0f9ff;
+            --info-border: #0284c7;
+            --info-text: #0369a1;
+            --radius: 12px;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -2px rgba(0, 0, 0, 0.04);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Kalpurush", "SolaimanLipi", sans-serif;
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            padding-bottom: 40px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 16px;
+        }
+
+        /* Bold elements enforcement */
+        h1, h2, h3, h4, .bold-text, .section-title, .stat-label, label {
+            font-weight: 700 !important;
+        }
+
+        /* Card Component */
+        .card {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 24px;
+            margin-bottom: 20px;
+            border: 1px solid var(--border);
+        }
+
+        /* Dashboard Styling */
+        .dashboard-header {
+            text-align: center;
+            border-bottom: 2px solid var(--primary-light);
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+        }
+
+        .dashboard-header h1 {
+            color: var(--primary);
+            font-size: 1.8rem;
+            margin-bottom: 6px;
+        }
+
+        .dashboard-header p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+
+        .info-card {
+            background: #f8fafc;
+            border: 1px solid var(--border);
+            padding: 12px;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .info-card .val {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .info-card .lbl {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .input-group {
+            margin-bottom: 16px;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 6px;
+            color: var(--text-main);
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.2s;
+            -webkit-user-select: text;
+            -moz-user-select: text;
+            -ms-user-select: text;
+            user-select: text;
+        }
+
+        .input-group input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px var(--primary-light);
+        }
+
+        .btn {
+            display: inline-block;
+            width: 100%;
+            background: var(--primary);
+            color: white;
+            padding: 14px 20px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            text-align: center;
+            transition: background 0.2s, transform 0.1s;
+        }
+
+        .btn:hover {
+            background: var(--primary-hover);
+        }
+
+        .btn:active {
+            transform: scale(0.99);
+        }
+
+        .btn:disabled {
+            background: #94a3b8;
+            cursor: not-allowed;
+        }
+
+        .alert-box {
+            padding: 12px 16px;
+            border-radius: 8px;
+            margin-bottom: 16px;
+            font-size: 0.95rem;
+            display: none;
+            border: 1px solid transparent;
+        }
+
+        .alert-warning {
+            background: #fffbe6;
+            border-color: #ffe58f;
+            color: #d46b08;
+        }
+
+        .alert-danger {
+            background: var(--danger-bg);
+            border-color: var(--danger-border);
+            color: #b91c1c;
+        }
+
+        /* Quiz Interface Layout */
+        .quiz-layout {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+
+        @media (min-width: 768px) {
+            .quiz-layout {
+                grid-template-columns: 1fr 300px;
+            }
+        }
+
+        /* Sticky Desktop Sidebar */
+        .sticky-sidebar {
+            position: sticky;
+            top: 20px;
+            height: fit-content;
+        }
+
+        /* Sticky Mobile Header */
+        .mobile-header {
+            display: none;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: var(--card-bg);
+            border-bottom: 2px solid var(--border);
+            padding: 12px 16px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            margin-bottom: 16px;
+        }
+
+        @media (max-width: 767px) {
+            .mobile-header {
+                display: block;
+            }
+            .desktop-sidebar {
+                display: none;
+            }
+        }
+
+        /* Timer Box */
+        .timer-box {
+            text-align: center;
+            background: #f8fafc;
+            border: 2px solid var(--border);
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 16px;
+            transition: all 0.3s ease;
+        }
+
+        .timer-val {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+            font-family: monospace;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+            100% { transform: scale(1); }
+        }
+
+        .timer-danger {
+            background: var(--danger-bg) !important;
+            border-color: var(--danger) !important;
+            animation: pulse 1s infinite;
+        }
+
+        .timer-danger .timer-val {
+            color: var(--danger) !important;
+        }
+
+        /* Progress Bar */
+        .progress-container {
+            margin-bottom: 16px;
+        }
+
+        .progress-bar-bg {
+            background: #e2e8f0;
+            height: 10px;
+            border-radius: 5px;
+            overflow: hidden;
+            margin-top: 6px;
+        }
+
+        .progress-bar-fill {
+            background: var(--primary);
+            height: 100%;
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        /* Question Cards */
+        .question-card {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 20px;
+            margin-bottom: 20px;
+            border: 1px solid var(--border);
+        }
+
+        .question-title {
+            font-size: 1.15rem;
+            margin-bottom: 14px;
+            color: var(--text-main);
+            display: flex;
+            gap: 8px;
+        }
+
+        .question-num {
+            color: var(--primary);
+            white-space: nowrap;
+        }
+
+        .options-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .option-item {
+            display: flex;
+            align-items: center;
+            padding: 12px 16px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            background: #ffffff;
+        }
+
+        .option-item:hover {
+            border-color: var(--primary);
+            background: #f0fdf4;
+        }
+
+        .option-item input[type="radio"] {
+            margin-right: 12px;
+            width: 18px;
+            height: 18px;
+            accent-color: var(--primary);
+            cursor: pointer;
+        }
+
+        .option-text {
+            font-size: 1rem;
+            color: var(--text-main);
+            width: 100%;
+        }
+
+        /* Review Option Styling */
+        .option-review {
+            cursor: default !important;
+        }
+
+        .option-correct {
+            background-color: var(--success-bg) !important;
+            border-color: var(--success) !important;
+            color: #065f46 !important;
+            font-weight: 600;
+        }
+
+        .option-wrong {
+            background-color: var(--danger-bg) !important;
+            border-color: var(--danger) !important;
+            color: #991b1b !important;
+            font-weight: 600;
+        }
+
+        /* Explanation Box */
+        .explanation-box {
+            margin-top: 14px;
+            padding: 12px 16px;
+            background-color: var(--info-bg);
+            border: 1px solid var(--info-border);
+            border-radius: 8px;
+            color: var(--info-text);
+            font-size: 0.95rem;
+            line-height: 1.5;
+            white-space: pre-line;
+        }
+
+        .explanation-title {
+            font-weight: 700;
+            margin-bottom: 4px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        /* Result Grid Dashboard */
+        .result-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+
+        .result-card {
+            background: #f8fafc;
+            border: 1px solid var(--border);
+            padding: 16px;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .result-card .num {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .result-card .lbl {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .final-score-card {
+            background: var(--primary-light);
+            border-color: var(--primary);
+        }
+
+        .final-score-card .num {
+            color: var(--primary-hover);
+            font-size: 2rem;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            margin-top: 6px;
+        }
+
+        .badge-correct { background: var(--success-bg); color: #065f46; border: 1px solid var(--success-border); }
+        .badge-wrong { background: var(--danger-bg); color: #991b1b; border: 1px solid var(--danger-border); }
+        .badge-unanswered { background: var(--warning-bg); color: #854d0e; border: 1px solid var(--warning-border); }
+
+        .submission-status {
+            padding: 12px 16px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-weight: 600;
+            text-align: center;
+        }
+
+        .status-success {
+            background: var(--success-bg);
+            border: 1px solid var(--success-border);
+            color: #065f46;
+        }
+
+        .status-fail {
+            background: var(--warning-bg);
+            border: 1px solid var(--warning-border);
+            color: #854d0e;
+        }
+
+        /* Utility */
+        .hidden { display: none !important; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <!-- ================================================== -->
+    <!-- 🔴 DASHBOARD / WELCOME SCREEN                      -->
+    <!-- ================================================== -->
+    <div id="dashboard-screen" class="card">
+        <div class="dashboard-header">
+            <h1 id="dash-title" class="bold-text">Exam Title</h1>
+            <p id="dash-subject">Subject</p>
+        </div>
+
+        <div class="info-grid">
+            <div class="info-card">
+                <div class="val" id="dash-total-q">0</div>
+                <div class="lbl bold-text">Total Questions</div>
+            </div>
+            <div class="info-card">
+                <div class="val" id="dash-time">0 min</div>
+                <div class="lbl bold-text">Total Time</div>
+            </div>
+            <div class="info-card">
+                <div class="val" id="dash-marks">0</div>
+                <div class="lbl bold-text">Total Marks</div>
+            </div>
+            <div class="info-card">
+                <div class="val" id="dash-correct-mark">+1</div>
+                <div class="lbl bold-text">Correct Mark</div>
+            </div>
+            <div class="info-card">
+                <div class="val" id="dash-neg-mark">-0.25</div>
+                <div class="lbl bold-text">Negative Mark</div>
+            </div>
+        </div>
+
+        <div id="attempt-alert" class="alert-box alert-danger"></div>
+
+        <div class="input-group">
+            <label for="student-name" class="bold-text">Student Name <span style="color:red">*</span></label>
+            <input type="text" id="student-name" placeholder="Enter your full name" autocomplete="off" required>
+        </div>
+
+        <div class="input-group">
+            <label for="student-id" class="bold-text">ID</label>
+            <input type="text" id="student-id" placeholder="Enter your ID (optional)" autocomplete="off">
+        </div>
+
+        <button id="start-btn" class="btn bold-text" onclick="startExam()">🚀 Start Exam</button>
+    </div>
+
+    <!-- ================================================== -->
+    <!-- 🔴 MOBILE STICKY HEADER                           -->
+    <!-- ================================================== -->
+    <div id="mobile-header" class="mobile-header">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+            <div class="timer-val" id="mobile-timer-display" style="font-size: 1.2rem;">15:00</div>
+            <div class="bold-text" style="font-size: 0.9rem;" id="mobile-progress-text">0 / 25 Answered</div>
+        </div>
+        <div class="progress-bar-bg">
+            <div id="mobile-progress-fill" class="progress-bar-fill"></div>
+        </div>
+    </div>
+
+    <!-- ================================================== -->
+    <!-- 🔴 MAIN QUIZ INTERFACE                            -->
+    <!-- ================================================== -->
+    <div id="quiz-screen" class="quiz-layout hidden">
+        <!-- Question Column -->
+        <div>
+            <div id="questions-container"></div>
+            
+            <!-- Mobile Submit Button (At the end of quiz) -->
+            <div class="mobile-only" style="margin-top: 20px;">
+                <button class="btn bold-text" onclick="manualSubmit()">🚀 Submit Quiz</button>
+            </div>
+        </div>
+
+        <!-- Desktop Sidebar Column -->
+        <div class="desktop-sidebar">
+            <div class="card sticky-sidebar">
+                <div class="timer-box" id="desktop-timer-box">
+                    <div class="lbl bold-text" style="font-size: 0.85rem; color: var(--text-muted);">⏱️ Time Remaining</div>
+                    <div class="timer-val" id="desktop-timer-display">15:00</div>
+                </div>
+
+                <div class="progress-container">
+                    <div style="display: flex; justify-content: space-between; font-size: 0.85rem; margin-bottom: 4px;">
+                        <span class="bold-text">📊 Live Progress</span>
+                        <span id="desktop-progress-text" class="bold-text">0 / 25</span>
+                    </div>
+                    <div class="progress-bar-bg">
+                        <div id="desktop-progress-fill" class="progress-bar-fill"></div>
+                    </div>
+                </div>
+
+                <button class="btn bold-text" onclick="manualSubmit()">🚀 Submit Quiz</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================================================== -->
+    <!-- 🔴 RESULT DASHBOARD SCREEN                        -->
+    <!-- ================================================== -->
+    <div id="result-screen" class="hidden">
+        <div class="card">
+            <div class="dashboard-header">
+                <h1 class="bold-text">🏆 Exam Result</h1>
+                <p id="result-student-info" class="bold-text"></p>
+            </div>
+
+            <div id="submission-status-banner" class="submission-status hidden"></div>
+
+            <div class="result-grid">
+                <div class="result-card final-score-card">
+                    <div class="num" id="res-final-score">0</div>
+                    <div class="lbl bold-text">Final Score</div>
+                </div>
+                <div class="result-card">
+                    <div class="num" id="res-total-q">0</div>
+                    <div class="lbl bold-text">Total Questions</div>
+                </div>
+                <div class="result-card">
+                    <div class="num" id="res-correct" style="color: var(--success);">0</div>
+                    <div class="lbl bold-text">Correct Answers</div>
+                </div>
+                <div class="result-card">
+                    <div class="num" id="res-wrong" style="color: var(--danger);">0</div>
+                    <div class="lbl bold-text">Wrong Answers</div>
+                </div>
+                <div class="result-card">
+                    <div class="num" id="res-unanswered" style="color: #d97706;">0</div>
+                    <div class="lbl bold-text">Unanswered</div>
+                </div>
+                <div class="result-card">
+                    <div class="num" id="res-attempted">0</div>
+                    <div class="lbl bold-text">Attempted</div>
+                </div>
+                <div class="result-card">
+                    <div class="num" id="res-neg-marks" style="color: var(--danger);">0</div>
+                    <div class="lbl bold-text">Negative Marks</div>
+                </div>
+                <div class="result-card">
+                    <div class="num" id="res-percentage">0%</div>
+                    <div class="lbl bold-text">Percentage</div>
+                </div>
+                <div class="result-card">
+                    <div class="num" id="res-accuracy">0%</div>
+                    <div class="lbl bold-text">Accuracy Rate</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Answer Review Section -->
+        <div class="card">
+            <h2 class="bold-text" style="font-size: 1.4rem; margin-bottom: 20px; color: var(--primary);">📖 Answer Key & Detailed Explanation</h2>
+            <div id="answer-review-container"></div>
+        </div>
+    </div>
+
+</div>
+
+<script>
+// ==================================================
+// 🔴 EDIT HERE — EXAM SETTINGS
+// ==================================================
+const QUIZ_CONFIG = {
+    title: "সমাপিকা, অসমাপিকা ও যৌগিক ক্রিয়ার প্রয়োগ+বাংলা অনুজ্ঞা",
+    subject: "bangla bekron",
+    timeMinutes: 15,
+    correctMark: 1,
+    negativeMark: 0.25,
+    googleScriptURL: "https://script.google.com/macros/s/AKfycbzqbgbstcyuHvIEYZZFBIFY7kC5rwqJSfHPHx7H0N9zCo0plTlgCvXf1hjzHGz0nhf5SA/exec"
+};
+
+// ==================================================
+// 🔴 EDIT HERE — QUESTION DATA
+// ==================================================
+const questions = [
+    {
+        q: "কোন বাক্যের ক্রিয়াটি সম্ভাবনা প্রকাশ করছে?",
+        options: [
+            "বৃষ্টি থেমে গেল",
+            "এক্ষুনি বৃষ্টি এসে পড়বে",
+            "তাড়াতাড়ি চল, বৃষ্টি আসতে পারে",
+            "সে গান করতে পারে।"
+        ],
+        answer: 2,
+        explanation: "গ (সঠিক): 'আসতে পারে' দ্বারা কাজটি ঘটার অনিশ্চয়তা বা সম্ভাবনা প্রকাশ পাচ্ছে।\nক (ভুল): কাজ শেষ হওয়া বা সমাপ্তি নির্দেশ করছে।\nখ (ভুল): কাজ খুব দ্রুত ঘটবে অর্থাৎ আসন্ন ভবিষ্যৎ নির্দেশ করছে।\nঘ (ভুল): ব্যক্তির সামর্থ্য বা যোগ্যতা প্রকাশ করছে।"
+    },
+    {
+        q: "কোন বাক্যে অসমাপিকা ক্রিয়াটি অনুসর্গ রূপে ব্যবহৃত হয়েছে?",
+        options: [
+            "জন্মভূমি স্বর্গের চাইতে শ্রেষ্ঠ",
+            "সে আমার দিকে চাইতে থাকে",
+            "এমন চাওয়া চাইতে নেই",
+            "কী চাইতে ইচ্ছা করে?"
+        ],
+        answer: 0,
+        explanation: "ক (সঠিক): 'চাইতে' শব্দটি এখানে 'চেয়ে' অনুসর্গ (পঞ্চমী বিভক্তির ন্যায়) হিসেবে ব্যবহৃত হয়েছে।\nখ (ভুল): 'চাইতে' এখানে সাধারণ অসমাপিকা ক্রিয়া (তাকানো অর্থে)।\nগ (ভুল): 'চাইতে' মূল ক্রিয়ার অংশ হিসেবে বসেছে।\nঘ (ভুল): 'চাইতে' দ্বারা ইচ্ছা বা আকাঙ্ক্ষার অসমাপিকা ক্রিয়া বোঝানো হয়েছে।"
+    },
+    {
+        q: "কোন বাক্যে অসমান কর্তা আছে?",
+        options: [
+            "সে যেতে যেতে থেমে গেল",
+            "বালিকাটি গান করে চলে গেল",
+            "সে কেঁদে কেঁদে বলল",
+            "সে এলে আমি যাব।"
+        ],
+        answer: 3,
+        explanation: "ঘ (সঠিক): অসমাপিকা ক্রিয়া 'এলে'-এর কর্তা 'সে' এবং সমাপিকা ক্রিয়া 'যাব'-এর কর্তা 'আমি'। দুটি আলাদা কর্তা থাকায় এটি অসমান কর্তা।\nক, খ, গ (ভুল): প্রতিটি বাক্যে অসমাপিকা ও সমাপিকা উভয় ক্রিয়ার কর্তা একই ব্যক্তি (সমান কর্তা)।"
+    },
+    {
+        q: "কোন বাক্যের কর্তা নিরপেক্ষ?",
+        options: [
+            "আকাশে চাঁদ উঠলে আড্ডা ভাঙে",
+            "বৃষ্টি হয়েছে তাই আমরা যাব না",
+            "বৃষ্টিতে ভিজলে কেন, সর্দি হবে",
+            "তুমি যদি যাও, সে যাবে।"
+        ],
+        answer: 0,
+        explanation: "ক (সঠিক): অসমাপিকা ক্রিয়া 'উঠলে'-এর কর্তা 'চাঁদ'। সমাপিকা ক্রিয়া 'ভাঙে'-এর কর্তা 'আড্ডা'। প্রথম কর্তা 'চাঁদ'-এর সাথে দ্বিতীয় ক্রিয়ার সম্পর্ক না থাকায় 'চাঁদ' নিরপেক্ষ কর্তা।\nখ (ভুল): এটি অব্যয় দ্বারা যুক্ত যৌগিক বাক্য।\nগ (ভুল): এটি কার্যকারণ সম্বন্ধযুক্ত বাক্য।\nঘ (ভুল): এটি শর্তাধীন জটিল বাক্য।"
+    },
+    {
+        q: "কোন বাক্যে অসমাপিকা ক্রিয়া প্রশ্ন জিজ্ঞাসায় ব্যবহৃত হয়েছে?",
+        options: [
+            "তুমি কি এখন যাবে?",
+            "মরলে কি কেউ ফেরে?",
+            "'জন্মিলে মরিতে হবে।'",
+            "আজ গেলেও যা, কাল গেলেও তা।"
+        ],
+        answer: 1,
+        explanation: "খ (সঠিক): 'মরলে' অসমাপিকা ক্রিয়ার মাধ্যমে একটি শর্তসাপেক্ষ প্রশ্ন করা হয়েছে—মৃত্যুর পর কেউ ফিরে আসে কি না।\nক (ভুল): 'যাবে' একটি সমাপিকা ক্রিয়া।\nগ (ভুল): এটি চিরন্তন সত্য বা বিধান প্রকাশ করছে।\nঘ (ভুল): এটি সমতা বা বিকল্প অর্থ প্রকাশ করছে।"
+    },
+    {
+        q: "কোন বাক্যে আবশ্যকতা বোঝাতে 'ইতে > তে' বিভক্তি যুক্ত অসমাপিকা ক্রিয়া ব্যবহৃত হয়েছে?",
+        options: [
+            "তোমাকে দেখতে চাই",
+            "আমি এখানে থাকতে আসিনি",
+            "খোকা এখন পড়তে পারে",
+            "এখন ট্রেন ধরতে হবে।"
+        ],
+        answer: 3,
+        explanation: "ঘ (সঠিক): 'ধরতে হবে' ক্রিয়ার মাধ্যমে কাজের আবশ্যকতা বা বাধ্যবাধকতা প্রকাশ পাচ্ছে।\nক (ভুল): ইচ্ছা প্রকাশ পাচ্ছে।\nখ (ভুল): উদ্দেশ্য প্রকাশ পাচ্ছে।\nগ (ভুল): সামর্থ্য বা অনুমতি প্রকাশ পাচ্ছে।"
+    },
+    {
+        q: "কোন বাক্যে পরীক্ষা অর্থে যৌগিক ক্রিয়া ব্যবহৃত হয়েছে?",
+        options: [
+            "কষ্টি পাথরে সোনা কষে নাও",
+            "আমাকে করতে দাও",
+            "এখন ভাবতে থাক",
+            "আমরা পরীক্ষা দিয়ে আসছি।"
+        ],
+        answer: 0,
+        explanation: "ক (সঠিক): 'কষে নাও' যৌগিক ক্রিয়াটি কোনো কিছু পরীক্ষা, যাচাই বা নির্ণয় করে নেওয়ার অর্থ প্রকাশ করেছে।\nখ (ভুল): 'করতে দাও' দ্বারা কাজ করার অনুমতি দেওয়া বোঝাচ্ছে।\nগ (ভুল): 'ভাবতে থাক' দ্বারা কাজের ধারাবাহিকতা বা নিরন্তরতা বোঝাচ্ছে।\nঘ (ভুল): 'পরীক্ষা দিয়ে আসছি' দ্বারা কাজ সম্পন্ন করে ফিরে আসার অর্থ প্রকাশ করছে; এখানে 'দিয়ে আসছি' পরীক্ষা অর্থে যৌগিক ক্রিয়া নয়।"
+    },
+    {
+        q: "কোন বাক্যে নির্দেশ অর্থে যৌগিক ক্রিয়া ব্যবহৃত হয়েছে?",
+        options: [
+            "তিনি হয়তো বসে থাকবেন",
+            "কাজ করে সে বসে থাকবে",
+            "অনেক কাজ করেছ, এখন বসে থাক",
+            "তুমি কি এখন বসে থাকবে?"
+        ],
+        answer: 2,
+        explanation: "গ (সঠিক): 'বসে থাক' যৌগিক ক্রিয়াটি সরাসরি একটি নির্দেশ প্রদান করছে।\nক (ভুল): সম্ভাবনা প্রকাশ করছে।\nখ (ভুল): কাজের ধারাবাহিকতা বা অবস্থান বোঝাচ্ছে।\nঘ (ভুল): প্রশ্ন জিজ্ঞাসা করা হয়েছে, নির্দেশ নয়।"
+    },
+    {
+        q: "কোন বাক্যে 'ইয়া (>এ)' বিভক্তি যুক্ত অসমাপিকা ক্রিয়া ক্রিয়ার অবিচ্ছিন্নতা বোঝাচ্ছে?",
+        options: [
+            "কথা কয়ে দেখ",
+            "গান গেয়ে গেয়ে পথ চলেছে",
+            "রাজশাহী গিয়ে ফিরে আসব",
+            "এখন গিয়ে কী করবে?"
+        ],
+        answer: 1,
+        explanation: "খ (সঠিক): 'গেয়ে গেয়ে' অসমাপিকা ক্রিয়ার দ্বিত্ব ব্যবহারে কাজটির অবিচ্ছিন্নতা বা ক্রমাগত চলা প্রকাশ পাচ্ছে।\nক (ভুল): পরীক্ষা বা যাচাই করে দেখার অর্থে ব্যবহৃত।\nগ (ভুল): কাজের ক্রম বা পর্যায় বোঝাচ্ছে।\nঘ (ভুল): প্রশ্নের মাধ্যমে পরবর্তী কাজ সম্পর্কে জানতে চাওয়া হয়েছে।"
+    },
+    {
+        q: "কোন বাক্যে অসমাপিকা ক্রিয়া নিমিত্ত অর্থ প্রকাশ করছে?",
+        options: [
+            "দেখতে দেখতে সে এসে গেল",
+            "মেয়েটি গাইতে জানে",
+            "পরীক্ষা দিতে ঢাকা যাব",
+            "সে খেতে ভালোবাসে।"
+        ],
+        answer: 2,
+        explanation: "গ (সঠিক): 'পরীক্ষা দিতে' অসমাপিকা ক্রিয়াটি উদ্দেশ্য বা 'পরীক্ষার নিমিত্তে' যাওয়া বোঝাচ্ছে।\nক (ভুল): নিরন্তরতা বা সমকাল প্রকাশ করছে।\nখ (ভুল): দক্ষতা বা সামর্থ্য প্রকাশ করছে।\nঘ (ভুল): আসক্তি বা পছন্দ প্রকাশ করছে।"
+    },
+    {
+        q: "কোন ক্রিয়াটি ভবিষ্যৎ কালের অনুজ্ঞায় সম্ভাবনা বোঝাচ্ছে?",
+        options: [
+            "রোগ হলে ওষুধ খেতে হবে",
+            "সদা সত্য বলবে",
+            "চেষ্টা কর, বুঝতে পারবে",
+            "কাল এসো।"
+        ],
+        answer: 2,
+        explanation: "গ (সঠিক): 'বুঝতে পারবে' দ্বারা ভবিষ্যতে ঘটার সম্ভাবনা নির্দেশিত হচ্ছে।\nক (ভুল): বাধ্যবাধকতা বোঝাচ্ছে।\nখ (ভুল): উপদেশ বোঝাচ্ছে।\nঘ (ভুল): সাধারণ নিমন্ত্রণ বা আদেশ বোঝাচ্ছে।"
+    },
+    {
+        q: "তুচ্ছার্থক বা ঘনিষ্ঠার্থক মধ্যম পুরুষের ভবিষ্যৎ কালের অনুজ্ঞার চলিত রীতির বিভক্তি কোনটি?",
+        options: [
+            "-ইস",
+            "-স",
+            "-ও",
+            "-িও"
+        ],
+        answer: 0,
+        explanation: "ক (সঠিক): 'তুই করিস/যাস'—তুচ্ছার্থ বা ঘনিষ্ঠার্থে ভবিষ্যৎ অনুজ্ঞার চলিত রূপ।\nখ (ভুল): বর্তমান কালের বিভক্তি (যেমন: তুই করস)।\nগ (ভুল): সাধারণ মধ্যম পুরুষের বর্তমান অনুজ্ঞার বিভক্তি (তুমি করো)।\nঘ (ভুল): সাধারণ মধ্যম পুরুষের ভবিষ্যৎ অনুজ্ঞার রূপ নয়।"
+    },
+    {
+        q: "সাধারণ মধ্যম পুরুষের বর্তমান কালের অনুজ্ঞার চলিত রীতির বিভক্তি কোনটি?",
+        options: [
+            "-উন",
+            "-ন",
+            "-ও",
+            "শূন্য"
+        ],
+        answer: 2,
+        explanation: "গ (সঠিক): 'তুমি করো/পড়ো'—সাধারণ মধ্যম পুরুষের বর্তমান অনুজ্ঞায় '-ও' বিভক্তি যুক্ত হয়।\nক (ভুল): সম্ভ্রমাত্মক মধ্যম পুরুষের অনুজ্ঞা (আপনি করুন/বলুন)।\nখ (ভুল): সম্ভ্রমাত্মক নাম পুরুষের বিভক্তি।\nঘ (ভুল): তুচ্ছার্থক বর্তমান অনুজ্ঞার বিভক্তি (তুই কর)।"
+    },
+    {
+        q: "'ওখানে যাস না।' – কোন অর্থে অনুজ্ঞার ব্যবহার হয়েছে?",
+        options: [
+            "আদেশ",
+            "উপদেশ",
+            "অনুরোধ",
+            "বিধান"
+        ],
+        answer: 0,
+        explanation: "ক (সঠিক): এটি সরাসরি নিষেধসূচক আদেশ।\nখ (ভুল): এতে কোনো নীতিশিক্ষা নেই।\nগ (ভুল): এতে কোনো কাকুতি-মিনতি বা অনুরোধ নেই।\nঘ (ভুল): এটি কোনো সার্বজনীন নিয়ম বা আইন নয়।"
+    },
+    {
+        q: "'খোদা আপনার মঙ্গল করুন।' – কী অর্থে অনুজ্ঞার ব্যবহার হয়েছে?",
+        options: [
+            "আদেশ",
+            "প্রার্থনা",
+            "উপদেশ",
+            "অনুরোধ"
+        ],
+        answer: 1,
+        explanation: "খ (সঠিক): স্রষ্টার কাছে কল্যাণ কামনা প্রকাশ পাওয়ায় এটি প্রার্থনা।\nক (ভুল): স্রষ্টার কাছে আদেশের অর্থ প্রকাশ করছে না।\nগ (ভুল): এটি কাউকে কোনো পরামর্শ দিচ্ছে না।\nঘ (ভুল): এটি কারও কাছে সাহায্য চাওয়ার অর্থে ব্যবহৃত হয়নি।"
+    },
+    {
+        q: "'ধর্ম ও ন্যায়ের পথে চলো।' – কী অর্থে অনুজ্ঞার ব্যবহার হয়েছে?",
+        options: [
+            "আদেশ",
+            "উপদেশ",
+            "অনুরোধ",
+            "বিধান"
+        ],
+        answer: 1,
+        explanation: "খ (সঠিক): নীতিবাক্য বা কল্যাণকর পরামর্শ প্রদান করায় এটি উপদেশ।\nক (ভুল): এটি কোনো কঠোর শাসন বা আদেশ নয়।\nগ (ভুল): এতে বিনীত আকুতি নেই।\nঘ (ভুল): এটি কোনো নির্দিষ্ট সামাজিক বিধান নয়।"
+    },
+    {
+        q: "'তোর সর্বনাশ হোক।' – কী অর্থে অনুজ্ঞার ব্যবহার হয়েছে?",
+        options: [
+            "প্রার্থনা",
+            "উপদেশ",
+            "অভিশাপ",
+            "আদেশ"
+        ],
+        answer: 2,
+        explanation: "গ (সঠিক): কারও অমঙ্গল কামনা করায় এটি অভিশাপ।\nক (ভুল): প্রার্থনা সাধারণত কল্যাণ বা মঙ্গল কামনায় ব্যবহৃত হয়।\nখ (ভুল): এটি কোনো শিক্ষণীয় কথা নয়।\nঘ (ভুল): এটি কোনো সাধারণ হুকুম নয়।"
+    },
+    {
+        q: "'আমাকে সাহায্য করুন।' – কী অর্থে অনুজ্ঞার ব্যবহার হয়েছে?",
+        options: [
+            "অনুরোধ",
+            "প্রার্থনা",
+            "আদেশ",
+            "উপদেশ"
+        ],
+        answer: 0,
+        explanation: "ক (সঠিক): বিনয়ের সাথে সাহায্য প্রার্থনা করায় এটি অনুরোধ।\nখ (ভুল): এখানে ঈশ্বরের কাছে প্রার্থনা নয়, মানুষের কাছে সাহায্য চাওয়া হয়েছে।\nগ (ভুল): এতে কোনো বাধ্যবাধকতা বা জোর নেই।\nঘ (ভুল): এটি কোনো পরামর্শ নয়।"
+    },
+    {
+        q: "কোন বাক্যে অসমাপিকা ক্রিয়া কার্যকারণ সম্বন্ধ প্রকাশ করছে?",
+        options: [
+            "বৃষ্টি হলে ফসল ভালো হয়",
+            "সে হেঁটে হেঁটে বাড়ি গেল",
+            "হাতমুখ ধুয়ে খেতে বসো",
+            "পদ্মফুল দেখতে সুন্দর"
+        ],
+        answer: 0,
+        explanation: "ক (সঠিক): 'বৃষ্টি হলে' দ্বারা বৃষ্টিকে ফসল ভালো হওয়ার কারণ বা শর্ত হিসেবে দেখানো হয়েছে; অর্থাৎ কারণ-ফল সম্পর্ক প্রকাশিত হয়েছে।\nখ (ভুল): 'হেঁটে হেঁটে' যাওয়ার উপায় বা পদ্ধতি প্রকাশ করছে।\nগ (ভুল): 'ধুয়ে' ও 'বসো' দ্বারা পরপর সংঘটিত কাজের ধারাবাহিকতা বা কর্মপরম্পরা প্রকাশ করছে।\nঘ (ভুল): 'দেখতে' দ্বারা পদ্মফুলের সৌন্দর্য উপলব্ধির বিষয় বোঝানো হয়েছে; কার্যকারণ সম্পর্ক নেই।"
+    },
+    {
+        q: "'সদা সত্য কথা বলবে' — এটি অনুজ্ঞার কোন অর্থ প্রকাশ করে?",
+        options: [
+            "উপদেশ",
+            "আদেশ",
+            "অনুরোধ",
+            "সম্ভাবনা"
+        ],
+        answer: 0,
+        explanation: "ক (সঠিক): চিরন্তন বা নীতিমূলক ভালো পরামর্শ প্রদান করাকে উপদেশ বলে।\nখ (ভুল): এটি সাময়িক কোনো হুকুম নয়।\nগ (ভুল): এতে কোনো ব্যক্তিভিত্তিক অনুরোধ নেই।\nঘ (ভুল): এতে কাজের কোনো অনিশ্চয়তা নেই।"
+    },
+    {
+        q: "'সাইরেন বেজে উঠল' — এটি কোন প্রকারের ক্রিয়া?",
+        options: [
+            "সমাপিকা ক্রিয়া",
+            "প্রযোজক ক্রিয়া",
+            "যৌগিক ক্রিয়া",
+            "নামধাতুর ক্রিয়া"
+        ],
+        answer: 2,
+        explanation: "গ (সঠিক): অসমাপিকা ক্রিয়া ('বেজে') এবং সমাপিকা ক্রিয়া ('উঠল') একত্রে মিলে বিশেষ অর্থ প্রকাশ করায় এটি যৌগিক ক্রিয়া।\nক (ভুল): শুধু একটি সমাপিকা ক্রিয়া দিয়ে এটি গঠিত নয়।\nখ (ভুল): অন্যকে দিয়ে কাজ করানো বোঝাচ্ছে না।\nঘ (ভুল): বিশেষ্য বা বিশেষণ থেকে উৎপন্ন ধাতু নয়।"
+    },
+    {
+        q: "অনুজ্ঞা কোন কোন পুরুষে ব্যবহৃত হয় না?",
+        options: [
+            "উত্তম পুরুষ",
+            "মধ্যম পুরুষ",
+            "নাম পুরুষ",
+            "মধ্যম ও নাম পুরুষ"
+        ],
+        answer: 0,
+        explanation: "ক (সঠিক): প্রচলিত বাংলা ব্যাকরণ অনুযায়ী অনুজ্ঞা উত্তম পুরুষে ব্যবহৃত হয় না; অনুজ্ঞা মূলত মধ্যম ও নাম পুরুষে ব্যবহৃত হয়।\nখ, গ, ঘ (ভুল): মধ্যম পুরুষ এবং নাম পুরুষে অনুজ্ঞার ব্যবহার রয়েছে।"
+    },
+    {
+        q: "'আকাশে মেঘ ডেকে উঠল' — এখানে যৌগিক ক্রিয়াটি কী অর্থ প্রকাশ করছে?",
+        options: [
+            "আকস্মিকতা",
+            "সমাপ্তি",
+            "অবিরামতা",
+            "অভ্যাস"
+        ],
+        answer: 0,
+        explanation: "ক (সঠিক): 'ডেকে উঠল' যৌগিক ক্রিয়াটি হঠাৎ বা আচমকা ঘটে যাওয়া প্রকাশ করছে।\nখ (ভুল): কাজ শেষ হওয়া বোঝাচ্ছে না।\nগ (ভুল): অনবরত বা ক্রমাগত চলা বোঝাচ্ছে না।\nঘ (ভুল): নিয়মিত অনুশীলিত অভ্যাস বোঝাচ্ছে না।"
+    },
+    {
+        q: "সম্ভ্রমাত্মক মধ্যম পুরুষের বর্তমান কালের অনুজ্ঞার চলিত রীতির বিভক্তি কোনটি?",
+        options: [
+            "-উন",
+            "-ও",
+            "-েন",
+            "-ুক"
+        ],
+        answer: 0,
+        explanation: "ক (সঠিক): 'আপনি করুন/বলুন'—সম্ভ্রমাত্মক মধ্যম পুরুষে বর্তমান কালের অনুজ্ঞায় '-উন' যুক্ত হয়।\nখ (ভুল): সাধারণ মধ্যম পুরুষের বিভক্তি—যেমন, 'তুমি করো'।\nগ (ভুল): সম্ভ্রমাত্মক নাম পুরুষের সাধারণ বর্তমান কালের বিভক্তি—যেমন, 'তিনি করেন'।\nঘ (ভুল): সাধারণ নাম পুরুষের অনুজ্ঞার বিভক্তি—যেমন, 'সে করুক'।\n"
+    },
+    {
+        q: "'এখন বই নিয়ে পড়তে বোসো' — এখানে অসমাপিকা ক্রিয়াটি কী অর্থে ব্যবহৃত হয়েছে?",
+        options: [
+            "কর্মপরম্পরা",
+            "সমকাল",
+            "উদ্দেশ্য",
+            "সম্ভাবনা"
+        ],
+        answer: 0,
+        explanation: "ক (সঠিক): 'বই নিয়ে পড়তে বসো'—এখানে 'নিয়ে' ও 'বসা' পরপর সংঘটিত দুটি কাজের ধারাবাহিকতা বা কর্মপরম্পরা প্রকাশ করছে।\nখ (ভুল): একই সময়ে একাধিক কাজ চলা বোঝাচ্ছে না।\nগ (ভুল): এখানে শুধু উদ্দেশ্য নির্দেশ করা হয়নি; বরং একের পর এক কাজ করার ধারাবাহিকতা বোঝানো হয়েছে।\nঘ (ভুল): এতে কোনো অনিশ্চয়তা বা সম্ভাবনা নেই।"
+    }
+];
+
+// ==================================================
+// 🔴 APPLICATION STATE
+// ==================================================
+let examStarted = false;
+let submitted = false;
+let timerInterval = null;
+let timeLeft = QUIZ_CONFIG.timeMinutes * 60;
+let tabSwitchCount = 0;
+let studentName = "";
+let studentID = "";
+let shuffledQuestions = [];
+let userAnswers = {}; // { questionIndex: selectedOriginalOptionIndex }
+
+// ==================================================
+// 🔴 INITIALIZATION & SETUP
+// ==================================================
+document.addEventListener('DOMContentLoaded', () => {
+    initDashboard();
+    setupOptionRandomization();
+});
+
+function initDashboard() {
+    document.getElementById('dash-title').innerText = QUIZ_CONFIG.title;
+    document.getElementById('dash-subject').innerText = "Subject: " + QUIZ_CONFIG.subject;
+    document.getElementById('dash-total-q').innerText = questions.length;
+    document.getElementById('dash-time').innerText = QUIZ_CONFIG.timeMinutes + " min";
+    document.getElementById('dash-marks').innerText = questions.length * QUIZ_CONFIG.correctMark;
+    document.getElementById('dash-correct-mark').innerText = "+" + QUIZ_CONFIG.correctMark;
+    document.getElementById('dash-neg-mark').innerText = "-" + QUIZ_CONFIG.negativeMark;
+}
+
+// Option Randomization (Option position shuffle only)
+function setupOptionRandomization() {
+    shuffledQuestions = questions.map((item, qIdx) => {
+        let mappedOptions = item.options.map((optText, oIdx) => ({
+            text: optText,
+            originalIndex: oIdx
+        }));
+        
+        // Fisher-Yates Shuffle
+        for (let i = mappedOptions.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [mappedOptions[i], mappedOptions[j]] = [mappedOptions[j], mappedOptions[i]];
+        }
+
+        return {
+            ...item,
+            originalQIndex: qIdx,
+            shuffledOptions: mappedOptions
+        };
+    });
+}
+
+// LocalStorage One Attempt Key
+function getAttemptKey(name, id) {
+    const cleanName = (name || "").trim().toLowerCase();
+    const cleanID = (id || "").trim().toLowerCase();
+    const cleanTitle = QUIZ_CONFIG.title.trim().toLowerCase();
+    return `quiz_attempt_${cleanTitle}_${cleanName}_${cleanID}`;
+}
+
+function checkAlreadyAttempted(name, id) {
+    const key = getAttemptKey(name, id);
+    return localStorage.getItem(key) === "completed";
+}
+
+// ==================================================
+// 🔴 EXAM START FLOW & VALIDATION
+// ==================================================
+function startExam() {
+    const nameInput = document.getElementById('student-name');
+    const idInput = document.getElementById('student-id');
+    const alertBox = document.getElementById('attempt-alert');
+
+    studentName = nameInput.value.trim();
+    studentID = idInput.value.trim();
+
+    alertBox.style.display = 'none';
+
+    if (!studentName) {
+        alertBox.innerText = "⚠️ Please enter your name before starting the exam.";
+        alertBox.style.display = 'block';
+        return;
+    }
+
+    if (checkAlreadyAttempted(studentName, studentID)) {
+        alertBox.innerText = "🔒 You have already attempted this exam.";
+        alertBox.style.display = 'block';
+        document.getElementById('start-btn').disabled = true;
+        return;
+    }
+
+    // Exam state updates
+    examStarted = true;
+    document.getElementById('dashboard-screen').classList.add('hidden');
+    document.getElementById('quiz-screen').classList.remove('hidden');
+
+    renderQuestions();
+    startTimer();
+    enableExamProtections();
+}
+
+// ==================================================
+// 🔴 RENDER QUESTIONS
+// ==================================================
+function renderQuestions() {
+    const container = document.getElementById('questions-container');
+    container.innerHTML = "";
+
+    shuffledQuestions.forEach((qObj, qIdx) => {
+        const card = document.createElement('div');
+        card.className = 'question-card';
+
+        let optionsHTML = "";
+        qObj.shuffledOptions.forEach((optObj) => {
+            optionsHTML += `
+                <label class="option-item">
+                    <input type="radio" name="question_${qIdx}" value="${optObj.originalIndex}" onchange="selectAnswer(${qIdx}, ${optObj.originalIndex})">
+                    <span class="option-text">${optObj.text}</span>
+                </label>
+            `;
+        });
+
+        card.innerHTML = `
+            <div class="question-title">
+                <span class="question-num bold-text">প্রশ্ন ${qIdx + 1}:</span>
+                <span class="bold-text">${qObj.q}</span>
+            </div>
+            <div class="options-list">
+                ${optionsHTML}
+            </div>
+        `;
+
+        container.appendChild(card);
+    });
+
+    updateProgress();
+}
+
+function selectAnswer(qIdx, originalOptIndex) {
+    userAnswers[qIdx] = originalOptIndex;
+    updateProgress();
+}
+
+function updateProgress() {
+    const answeredCount = Object.keys(userAnswers).length;
+    const totalQ = questions.length;
+    const pct = (answeredCount / totalQ) * 100;
+
+    document.getElementById('desktop-progress-text').innerText = `${answeredCount} / ${totalQ}`;
+    document.getElementById('desktop-progress-fill').style.width = `${pct}%`;
+
+    document.getElementById('mobile-progress-text').innerText = `${answeredCount} / ${totalQ} Answered`;
+    document.getElementById('mobile-progress-fill').style.width = `${pct}%`;
+}
+
+// ==================================================
+// 🔴 TIMER SYSTEM
+// ==================================================
+function startTimer() {
+    updateTimerDisplay();
+    timerInterval = setInterval(() => {
+        timeLeft--;
+        updateTimerDisplay();
+
+        if (timeLeft <= 60 && timeLeft > 0) {
+            document.getElementById('desktop-timer-box').classList.add('timer-danger');
+            document.getElementById('mobile-timer-display').classList.add('timer-danger');
+        }
+
+        if (timeLeft <= 0) {
+            clearInterval(timerInterval);
+            submitQuiz(true); // Auto submit on 00:00 without confirmation
+        }
+    }, 1000);
+}
+
+function updateTimerDisplay() {
+    const m = Math.floor(timeLeft / 60).toString().padStart(2, '0');
+    const s = (timeLeft % 60).toString().padStart(2, '0');
+    const str = `${m}:${s}`;
+    document.getElementById('desktop-timer-display').innerText = str;
+    document.getElementById('mobile-timer-display').innerText = str;
+}
+
+// ==================================================
+// 🔴 MANUAL SUBMIT & CONFIRMATION
+// ==================================================
+function manualSubmit() {
+    const answeredCount = Object.keys(userAnswers).length;
+    const unansweredCount = questions.length - answeredCount;
+
+    const confirmMsg = `আপনি কি পরীক্ষা সাবমিট করতে চান?\n\nমোট প্রশ্ন: ${questions.length}\nউত্তর দিয়েছেন: ${answeredCount}\nউত্তর দেননি: ${unansweredCount}`;
+    
+    if (confirm(confirmMsg)) {
+        submitQuiz(false);
+    }
+}
+
+// ==================================================
+// 🔴 BUG-PROOF SUBMIT & SCORE CALCULATION
+// ==================================================
+function submitQuiz(isAuto = false) {
+    if (submitted) return;
+    submitted = true;
+
+    // Stop Timer
+    if (timerInterval) clearInterval(timerInterval);
+
+    // Disable Exam Protections
+    disableExamProtections();
+
+    // Mark attempt as completed in localStorage
+    const attemptKey = getAttemptKey(studentName, studentID);
+    localStorage.setItem(attemptKey, "completed");
+
+    let correct = 0;
+    let wrong = 0;
+    let unanswered = 0;
+
+    shuffledQuestions.forEach((qObj, idx) => {
+        const userSel = userAnswers[idx];
+        if (userSel === undefined) {
+            unanswered++;
+        } else if (userSel === qObj.answer) {
+            correct++;
+        } else {
+            wrong++;
+        }
+    });
+
+    const totalQuestions = questions.length;
+    const attempted = correct + wrong;
+    const negativeDeduction = wrong * QUIZ_CONFIG.negativeMark;
+    const finalScore = (correct * QUIZ_CONFIG.correctMark) - negativeDeduction;
+    const totalMarks = totalQuestions * QUIZ_CONFIG.correctMark;
+    const percentage = totalMarks > 0 ? ((finalScore / totalMarks) * 100).toFixed(2) : "0.00";
+    const accuracy = attempted > 0 ? ((correct / attempted) * 100).toFixed(2) : "0.00";
+
+    // Prepare Google Sheet Result Object
+    const resultData = {
+        name: studentName,
+        id: studentID,
+        exam: QUIZ_CONFIG.title,
+        total: totalQuestions,
+        correct: correct,
+        wrong: wrong,
+        unanswered: unanswered,
+        finalScore: finalScore
+    };
+
+    // Render Browser Result Dashboard Immediately
+    showResultDashboard({
+        totalQuestions,
+        correct,
+        wrong,
+        unanswered,
+        attempted,
+        negativeDeduction,
+        finalScore,
+        percentage,
+        accuracy
+    });
+
+    // Send Result to Google Sheet in Background
+    sendResultToGoogleSheet(resultData);
+}
+
+function showResultDashboard(res) {
+    document.getElementById('quiz-screen').classList.add('hidden');
+    document.getElementById('mobile-header').classList.add('hidden');
+    document.getElementById('result-screen').classList.remove('hidden');
+
+    document.getElementById('result-student-info').innerText = `Student: ${studentName} ${studentID ? '| ID: ' + studentID : ''}`;
+
+    document.getElementById('res-final-score').innerText = res.finalScore;
+    document.getElementById('res-total-q').innerText = res.totalQuestions;
+    document.getElementById('res-correct').innerText = res.correct;
+    document.getElementById('res-wrong').innerText = res.wrong;
+    document.getElementById('res-unanswered').innerText = res.unanswered;
+    document.getElementById('res-attempted').innerText = res.attempted;
+    document.getElementById('res-neg-marks').innerText = `-${res.negativeDeduction}`;
+    document.getElementById('res-percentage').innerText = `${res.percentage}%`;
+    document.getElementById('res-accuracy').innerText = `${res.accuracy}%`;
+
+    renderAnswerReview();
+}
+
+// ==================================================
+// 🔴 ANSWER KEY & EXPLANATION REVIEW
+// ==================================================
+function renderAnswerReview() {
+    const container = document.getElementById('answer-review-container');
+    container.innerHTML = "";
+
+    shuffledQuestions.forEach((qObj, qIdx) => {
+        const userSel = userAnswers[qIdx];
+        const isUnanswered = userSel === undefined;
+        const isCorrect = userSel === qObj.answer;
+
+        const card = document.createElement('div');
+        card.className = 'question-card';
+
+        let badgeHTML = "";
+        if (isUnanswered) {
+            badgeHTML = `<span class="status-badge badge-unanswered">⚠️ উত্তর দেওয়া হয়নি</span>`;
+        } else if (isCorrect) {
+            badgeHTML = `<span class="status-badge badge-correct">🟢 সঠিক উত্তর</span>`;
+        } else {
+            badgeHTML = `<span class="status-badge badge-wrong">🔴 ভুল উত্তর</span>`;
+        }
+
+        let optionsHTML = "";
+        qObj.shuffledOptions.forEach((optObj) => {
+            let optClass = "option-item option-review";
+            if (optObj.originalIndex === qObj.answer) {
+                optClass += " option-correct";
+            } else if (!isUnanswered && optObj.originalIndex === userSel && !isCorrect) {
+                optClass += " option-wrong";
+            }
+
+            optionsHTML += `
+                <div class="${optClass}">
+                    <span class="option-text">${optObj.text}</span>
+                </div>
+            `;
+        });
+
+        card.innerHTML = `
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom: 10px;">
+                <div class="question-title" style="margin-bottom:0;">
+                    <span class="question-num bold-text">প্রশ্ন ${qIdx + 1}:</span>
+                    <span class="bold-text">${qObj.q}</span>
+                </div>
+                ${badgeHTML}
+            </div>
+
+            <div class="options-list">
+                ${optionsHTML}
+            </div>
+
+            <div class="explanation-box">
+                <div class="explanation-title">💡 ব্যাখ্যা</div>
+                <div>${qObj.explanation}</div>
+            </div>
+        `;
+
+        container.appendChild(card);
+    });
+}
+
+// ==================================================
+// 🔴 GOOGLE SHEETS SUBMISSION (NO CORS BACKGROUND)
+// ==================================================
+function sendResultToGoogleSheet(data) {
+    const banner = document.getElementById('submission-status-banner');
+    
+    try {
+        fetch(QUIZ_CONFIG.googleScriptURL, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(data)
+        })
+        .then(() => {
+            banner.className = "submission-status status-success";
+            banner.innerText = "✅ Your exam has been submitted successfully.";
+            banner.classList.remove('hidden');
+        })
+        .catch(() => {
+            banner.className = "submission-status status-fail";
+            banner.innerText = "⚠️ Your result was calculated, but there was a problem saving the result. Please contact the administrator.";
+            banner.classList.remove('hidden');
+        });
+    } catch (err) {
+        banner.className = "submission-status status-fail";
+        banner.innerText = "⚠️ Your result was calculated, but there was a problem saving the result. Please contact the administrator.";
+        banner.classList.remove('hidden');
+    }
+}
+
+// ==================================================
+// 🔴 BROWSER PROTECTION & TAB SWITCH DETECTION
+// ==================================================
+function enableExamProtections() {
+    window.addEventListener('beforeunload', handleBeforeUnload);
+    document.addEventListener('visibilitychange', handleTabSwitch);
+    document.addEventListener('contextmenu', preventDefault);
+    document.addEventListener('copy', preventDefault);
+    document.addEventListener('cut', preventDefault);
+    document.addEventListener('paste', preventDefault);
+    document.addEventListener('selectstart', preventDefault);
+    document.addEventListener('dragstart', preventDefault);
+    document.addEventListener('keydown', handleKeydown);
+
+    // Prevent Back Navigation
+    history.pushState(null, null, location.href);
+    window.addEventListener('popstate', handlePopState);
+}
+
+function disableExamProtections() {
+    window.removeEventListener('beforeunload', handleBeforeUnload);
+    document.removeEventListener('visibilitychange', handleTabSwitch);
+    document.removeEventListener('contextmenu', preventDefault);
+    document.removeEventListener('copy', preventDefault);
+    document.removeEventListener('cut', preventDefault);
+    document.removeEventListener('paste', preventDefault);
+    document.removeEventListener('selectstart', preventDefault);
+    document.removeEventListener('dragstart', preventDefault);
+    document.removeEventListener('keydown', handleKeydown);
+    window.removeEventListener('popstate', handlePopState);
+}
+
+function preventDefault(e) {
+    if (examStarted && !submitted) {
+        e.preventDefault();
+        return false;
+    }
+}
+
+function handleBeforeUnload(e) {
+    if (examStarted && !submitted) {
+        e.preventDefault();
+        e.returnValue = '';
+    }
+}
+
+function handlePopState() {
+    if (examStarted && !submitted) {
+        history.pushState(null, null, location.href);
+        alert("⚠️ Back navigation is disabled during the exam.");
+    }
+}
+
+function handleKeydown(e) {
+    if (!examStarted || submitted) return;
+    if (e.ctrlKey || e.metaKey) {
+        const k = e.key.toLowerCase();
+        if (['c', 'x', 'v', 'a', 's', 'u', 'p'].includes(k)) {
+            e.preventDefault();
+            return false;
+        }
+    }
+}
+
+function handleTabSwitch() {
+    if (!examStarted || submitted) return;
+
+    if (document.hidden) {
+        tabSwitchCount++;
+        if (tabSwitchCount === 1) {
+            alert("⚠️ Warning! You have left the exam tab.");
+        } else if (tabSwitchCount === 2) {
+            alert(`⚠️ Warning! You have left the exam tab again. Tab switch count: ${tabSwitchCount}`);
+        } else if (tabSwitchCount >= 3) {
+            alert("🔴 You have left the exam tab 3 times. Your exam will be automatically submitted now.");
+            submitQuiz(true); // Auto submit on 3rd tab switch without confirm()
+        }
+    }
+}
+</script>
+
+</body>
+</html>
